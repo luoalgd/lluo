@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>走遍大地神州，最美多彩桂林</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  
+  <!-- Tailwind 配置 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#4A6F58', // 淡雅绿色主色调
+            secondary: '#8DAA9D', // 淡绿色辅助色
+            accent: '#2A4365', // 深蓝色强调色
+            light: '#F8FAFC', // 浅色背景
+            dark: '#1A202C', // 深色文本
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      }
+    }
+  </script>
+  
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .content-auto {
+        content-visibility: auto;
+      }
+      .text-shadow {
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+      }
+      .transition-transform-opacity {
+        transition-property: transform, opacity;
+        transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+        transition-duration: 500ms;
+      }
+    }
+  </style>
+</head>
+<body class="bg-light text-dark font-sans">
+  <!-- 导航栏 -->
+  <header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300" id="navbar">
+    <nav class="bg-primary/90 backdrop-blur-sm text-white py-4 px-6 md:px-12 flex justify-between items-center">
+      <div class="flex items-center">
+        <i class="fa fa-map-marker text-2xl mr-3"></i>
+        <span class="text-xl md:text-2xl font-bold">多彩桂林</span>
+      </div>
+      
+      <!-- 移动端菜单按钮 -->
+      <button class="md:hidden text-white text-2xl" id="menu-toggle">
+        <i class="fa fa-bars"></i>
+      </button>
+      
+      <!-- 桌面端导航链接 -->
+      <ul class="hidden md:flex space-x-8 text-lg">
+        <li><a href="#home" class="hover:text-secondary transition-colors">首页</a></li>
+        <li><a href="#attractions" class="hover:text-secondary transition-colors">景点介绍</a></li>
+        <li><a href="#history" class="hover:text-secondary transition-colors">人文历史</a></li>
+        <li><a href="#gallery" class="hover:text-secondary transition-colors">风景画廊</a></li>
+        <li><a href="#food" class="hover:text-secondary transition-colors">食在桂林</a></li>
+      </ul>
+    </nav>
+    
+    <!-- 移动端导航菜单 -->
+    <div class="md:hidden bg-primary/95 backdrop-blur-md text-white py-4 px-6 hidden" id="mobile-menu">
+      <ul class="space-y-4 text-lg">
+        <li><a href="#home" class="block py-2 hover:text-secondary transition-colors">首页</a></li>
+        <li><a href="#attractions" class="block py-2 hover:text-secondary transition-colors">景点介绍</a></li>
+        <li><a href="#history" class="block py-2 hover:text-secondary transition-colors">人文历史</a></li>
+        <li><a href="#gallery" class="block py-2 hover:text-secondary transition-colors">风景画廊</a></li>
+        <li><a href="#food" class="block py-2 hover:text-secondary transition-colors">食在桂林</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- 主内容 -->
+  <main>
+    <!-- 轮播图 -->
+    <section id="home" class="relative h-screen overflow-hidden">
+      <div class="carousel relative h-full">
+        <!-- 轮播图片 -->
+		  <div class="carousel-slides h-full flex transition-transform duration-700"
+	      id="carousel-slides">
+          <div class="carousel-slide min-w-full h-full">
+            <img src="..//网页作业/image/轮播1.jpg" alt="桂林漓江山水风光" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-dark/40 flex items-center justify-center">
+              <h1 class="text-[clamp(2.5rem,6vw,4.5rem)] font-bold text-white text-shadow text-center px-6">
+				  
+              </h1>
+            </div>
+          </div>
+          <div class="carousel-slide min-w-full h-full">
+            <img src="..//网页作业/image/轮播2.jpg" alt="桂林山水风光" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-dark/40 flex items-center justify-center">
+              <h1 class="text-[clamp(2.5rem,6vw,4.5rem)] font-bold text-white text-shadow text-center px-6">
+               
+              </h1>
+            </div>
+          </div>
+          <div class="carousel-slide min-w-full h-full">
+            <img src="..//网页作业/image/轮播5.jpg" alt="日月双塔" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-dark/40 flex items-center justify-center">
+              <h1 class="text-[clamp(2.5rem,6vw,4.5rem)] font-bold text-white text-shadow text-center px-6">
+				  
+              </h1>
+            </div>
+          </div>
+          <div class="carousel-slide min-w-full h-full">
+            <img src="..//网页作业/image/轮播4.jpg" alt="桂林象鼻山全景" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-dark/40 flex items-center justify-center">
+              <h1 class="text-[clamp(2.5rem,6vw,4.5rem)] font-bold text-white text-shadow text-center px-6">
+                
+              </h1>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 轮播控制按钮 -->
+        <button class="carousel-control absolute top-1/2 left-4 transform -translate-y-1/2 bg-white/30 hover:bg-white/50 text-white w-12 h-12 rounded-full flex items-center justify-center transition-colors" id="prev-slide">
+          <i class="fa fa-angle-left text-2xl"></i>
+        </button>
+        <button class="carousel-control absolute top-1/2 right-4 transform -translate-y-1/2 bg-white/30 hover:bg-white/50 text-white w-12 h-12 rounded-full flex items-center justify-center transition-colors" id="next-slide">
+          <i class="fa fa-angle-right text-2xl"></i>
+        </button>
+        
+        <!-- 轮播指示器 -->
+        <div class="absolute bottom-6 left-0 right-0 flex justify-center space-x-2">
+          <button class="carousel-indicator w-3 h-3 rounded-full bg-white/50 hover:bg-white transition-colors" data-index="0"></button>
+          <button class="carousel-indicator w-3 h-3 rounded-full bg-white/50 hover:bg-white transition-colors" data-index="1"></button>
+          <button class="carousel-indicator w-3 h-3 rounded-full bg-white/50 hover:bg-white transition-colors" data-index="2"></button>
+          <button class="carousel-indicator w-3 h-3 rounded-full bg-white/50 hover:bg-white transition-colors" data-index="3"></button>
+        </div>
+      </div>
+      
+      <!-- 向下滚动按钮 -->
+      <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+        <a href="#intro" class="text-white text-4xl opacity-80 hover:opacity-100 transition-opacity">
+          <i class="fa fa-angle-down"></i>
+        </a>
+      </div>
+    </section>
+    
+    <!-- 桂林简介 -->
+    <section id="intro" class="py-16 md:py-24 px-6 md:px-12 bg-light">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-12">
+          <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold text-primary mb-4">桂林山水甲天下</h2>
+          <div class="w-20 h-1 bg-secondary mx-auto mb-6"></div>
+          <p class="text-lg md:text-xl text-gray-700 max-w-3xl mx-auto">
+            桂林，位于中国广西壮族自治区，以其独特的喀斯特地貌和清澈的漓江而闻名于世。
+            这里的山水如诗如画，被誉为"山水甲天下"，是中国最著名的旅游胜地之一。
+          </p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+          <div class="order-2 md:order-1">
+            <h3 class="text-2xl font-bold text-primary mb-4">自然风光</h3>
+            <p class="text-gray-700 mb-4">
+              桂林的自然风光以"山青、水秀、洞奇、石美"著称。漓江蜿蜒穿过群山，形成了"百里画廊"的壮丽景观。
+              象鼻山、伏波山、叠彩山等独特的山峰形态各异，犹如天然的艺术雕塑。
+            </p>
+            <p class="text-gray-700 mb-6">
+              此外，桂林还有许多美丽的溶洞，如七星岩、芦笛岩等，洞内石笋、石柱、石幔等奇特景观令人叹为观止。
+            </p>
+            <a href="#attractions" class="inline-block bg-primary hover:bg-primary/90 text-white py-3 px-6 rounded-lg transition-colors">
+              探索景点 <i class="fa fa-arrow-right ml-2"></i>
+            </a>
+          </div>
+          <div class="order-1 md:order-2">
+            <img src="..//网页作业/image/自然1.jpg" alt="桂林兴进塔山公园" class="w-full h-auto rounded-lg shadow-xl transform hover:scale-[1.02] transition-transform duration-300">
+          </div>
+        </div>
+		  
+		<div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+          <div class="order-2 md:order-1">
+            <h3 class="text-2xl font-bold text-primary mb-4">舌尖享受</h3>
+            <p class="text-gray-700 mb-4">
+             从早上一碗冒着热气的卤菜粉，到下午一锅暖暖的油茶，再到晚上的啤酒鸭、醋血鸭，在桂林，肚子填不饱几乎是一件不可能的事情。
+            </p>
+            <p class="text-gray-700 mb-6">
+              此外，施家园的糯米饭、秧塘的牛八宝...这些美食隐匿在大街小巷中，等待游人的挖掘。
+            </p>
+            <a href="#food" class="inline-block bg-primary hover:bg-primary/90 text-white py-3 px-6 rounded-lg transition-colors">
+              探索美味 <i class="fa fa-arrow-right ml-2"></i>
+            </a>
+          </div>
+          <div class="order-1 md:order-2">
+            <img src="..//网页作业/image/美味1.jpg" alt="全州红油米粉" class="w-full h-auto rounded-lg shadow-xl transform hover:scale-[1.02] transition-transform duration-300">
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- 主要景点介绍 -->
+    <section id="attractions" class="py-16 md:py-24 px-6 md:px-12 bg-gray-50">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-16">
+          <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold text-primary mb-4">桂林主要景点</h2>
+          <div class="w-20 h-1 bg-secondary mx-auto mb-6"></div>
+          <p class="text-lg md:text-xl text-gray-700 max-w-3xl mx-auto">
+            探索桂林最具代表性的自然和人文景观，感受大自然的鬼斧神工和悠久的历史文化。
+          </p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+          <!-- 象鼻山 -->
+          <div class="bg-white rounded-xl overflow-hidden shadow-lg group hover:shadow-xl transition-shadow duration-300">
+            <div class="relative h-64 overflow-hidden">
+              <img src="..//网页作业/image/轮播4.jpg" alt="桂林象鼻山" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <div class="absolute inset-0 bg-gradient-to-t from-dark/70 to-transparent"></div>
+              <h3 class="absolute bottom-4 left-4 text-white text-2xl font-bold">象鼻山</h3>
+            </div>
+            <div class="p-6">
+              <p class="text-gray-700 mb-4">
+                象鼻山位于桂林市漓江与桃花江交汇处，因山形酷似一头伸着鼻子汲饮漓江的巨象而得名，是桂林山水的象征和城徽。
+              </p>
+              <div class="flex justify-between items-center">
+                <div class="flex items-center">
+                  <i class="fa fa-map-marker text-primary mr-2"></i>
+                  <span class="text-gray-600">桂林市象山区</span>
+                </div>
+                <button class="text-primary hover:text-primary/80 font-medium transition-colors" onclick="showAttractionDetails('elephant-hill')">
+                  了解更多 <i class="fa fa-angle-right ml-1"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+          
+          <!-- 漓江 -->
+          <div class="bg-white rounded-xl overflow-hidden shadow-lg group hover:shadow-xl transition-shadow duration-300">
+            <div class="relative h-64 overflow-hidden">
+              <img src="..//网页作业/image/轮播1.jpg" alt="桂林漓江" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <div class="absolute inset-0 bg-gradient-to-t from-dark/70 to-transparent"></div>
+              <h3 class="absolute bottom-4 left-4 text-white text-2xl font-bold">漓江</h3>
+            </div>
+            <div class="p-6">
+              <p class="text-gray-700 mb-4">
+                漓江是珠江流域西江支流桂江的上游河段，从桂林到阳朔约83公里的水程，被誉为"百里画廊"，是桂林山水的精华所在。
+              </p>
+              <div class="flex justify-between items-center">
+                <div class="flex items-center">
+                  <i class="fa fa-map-marker text-primary mr-2"></i>
+                  <span class="text-gray-600">桂林市至阳朔县</span>
+                </div>
+                <button class="text-primary hover:text-primary/80 font-medium transition-colors" onclick="showAttractionDetails('lijiang-river')">
+                  了解更多 <i class="fa fa-angle-right ml-1"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- 景点详情模态框 -->
+    <div id="attraction-modal" class="fixed inset-0 bg-dark/80 z-50 hidden flex items-center justify-center p-4">
+      <div class="bg-white rounded-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+        <div class="relative">
+          <button id="close-modal" class="absolute top-4 right-4 text-gray-500 hover:text-gray-700 text-2xl z-10">
+            <i class="fa fa-times"></i>
+          </button>
+          
+          <div id="attraction-content" class="p-6 md:p-8">
+            <!-- 内容将通过JavaScript动态加载 -->
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- 人文历史 -->
+    <section id="history" class="py-16 md:py-24 px-6 md:px-12 bg-light relative overflow-hidden">
+      <!-- 背景装饰 -->
+      <div class="absolute -top-40 -right-40 w-80 h-80 bg-secondary/10 rounded-full"></div>
+      <div class="absolute -bottom-20 -left-20 w-60 h-60 bg-primary/10 rounded-full"></div>
+      
+      <div class="max-w-6xl mx-auto relative">
+        <div class="text-center mb-16">
+          <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold text-primary mb-4">人文历史</h2>
+          <div class="w-20 h-1 bg-secondary mx-auto mb-6"></div>
+          <p class="text-lg md:text-xl text-gray-700 max-w-3xl mx-auto">
+            桂林拥有悠久的历史文化，从古代到现代，这片土地孕育了丰富的文化遗产和传统。
+          </p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <!-- 历史沿革 -->
+          <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow">
+            <div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mb-6">
+              <i class="fa fa-history text-primary text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-bold text-primary mb-4">历史沿革</h3>
+            <p class="text-gray-700">
+              桂林历史悠久，可追溯至秦朝。自公元前214年秦始皇统一岭南后，桂林便成为"百越"之地的一部分。
+              历经多个朝代的变迁，桂林一直是岭南地区的政治、经济和文化中心。
+            </p>
+          </div>
+          
+          <!-- 文化遗产 -->
+          <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow">
+            <div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mb-6">
+              <i class="fa fa-university text-primary text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-bold text-primary mb-4">文化遗产</h3>
+            <p class="text-gray-700">
+              桂林拥有众多的文化遗产，包括明代靖江王府、宋代城墙遗址、灵渠等。
+              此外，桂林山水还吸引了无数文人墨客，留下了大量诗词、绘画和书法作品。
+            </p>
+          </div>
+          
+          <!-- 民俗风情 -->
+          <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow">
+            <div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mb-6">
+              <i class="fa fa-users text-primary text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-bold text-primary mb-4">民俗风情</h3>
+            <p class="text-gray-700">
+              桂林是多民族聚居的地区，主要有壮族、瑶族、苗族等少数民族。
+              各民族都有自己独特的传统节日和民俗文化，如壮族的"三月三"歌圩、瑶族的盘王节等。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- 风景画廊 -->
+    <section id="gallery" class="py-16 md:py-24 px-6 md:px-12 bg-gray-50">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-16">
+          <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold text-primary mb-4">桂林风景画廊</h2>
+          <div class="w-20 h-1 bg-secondary mx-auto mb-6"></div>
+          <p class="text-lg md:text-xl text-gray-700 max-w-3xl mx-auto">
+            欣赏桂林绝美风光，感受大自然的鬼斧神工和山水的魅力。
+          </p>
+        </div>
+        
+		 <!-- 插入视频 -->
+        <div class="mb-6">
+          <video width="100%" controls>
+            <source src="..//网页作业/image/风景.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+    </section>
+	  
+  <!-- 食在桂林 -->
+  <section id="food" class="py-16 md:py-24 px-6 md:px-12 bg-light">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold text-primary mb-4">桂林特色美食</h2>
+          <div class="w-20 h-1 bg-secondary mx-auto mb-6"></div>
+          <p class="text-lg md:text-xl text-gray-700 max-w-3xl mx-auto">
+            品尝桂林地道美食，体验独特的味蕾盛宴，感受当地的饮食文化。
+		  </p>
+      </div>
+	
+	  <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <!-- 桂林米粉 -->
+          <div class="bg-white rounded-xl overflow-hidden shadow-lg group hover:shadow-xl transition-shadow duration-300">
+            <div class="relative h-64 overflow-hidden">
+              <img src="..//网页作业/image/桂林米粉.jpg" alt="桂林米粉" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <div class="absolute inset-0 bg-gradient-to-t from-dark/70 to-transparent"></div>
+              <h3 class="absolute bottom-4 left-4 text-white text-2xl font-bold">桂林米粉</h3>
+            </div>
+            <div class="p-6">
+              <p class="text-gray-700 mb-4">
+                桂林米粉是广西桂林地区历史悠久的特色传统名小吃，以其独特的卤水配方和爽滑的米粉闻名。
+                分为牛腩粉、叉烧粉、脆皮粉等多种口味。
+              </p>
+            </div>
+          </div>
+          
+          <!-- 油茶 -->
+          <div class="bg-white rounded-xl overflow-hidden shadow-lg group hover:shadow-xl transition-shadow duration-300">
+            <div class="relative h-64 overflow-hidden">
+              <img src="..//网页作业/image/恭城油茶.jpg" alt="恭城油茶" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <div class="absolute inset-0 bg-gradient-to-t from-dark/70 to-transparent"></div>
+              <h3 class="absolute bottom-4 left-4 text-white text-2xl font-bold">恭城油茶</h3>
+            </div>
+            <div class="p-6">
+              <p class="text-gray-700 mb-4">
+                恭城油茶是恭城瑶胞的一种传统食物。在恭城，家家户户都有打油茶待客的习惯，其特色在于独特的打制工艺，还会配上生姜、葱花、油果等原料，祛湿驱寒，与其他茶大不相同。
+              </p>
+            </div>
+          </div>
+          
+          <!-- 啤酒鸭 -->
+          <div class="bg-white rounded-xl overflow-hidden shadow-lg group hover:shadow-xl transition-shadow duration-300">
+            <div class="relative h-64 overflow-hidden">
+              <img src="..//网页作业/image/啤酒鸭.jpg" alt="阳朔啤酒鸭" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <div class="absolute inset-0 bg-gradient-to-t from-dark/70 to-transparent"></div>
+              <h3 class="absolute bottom-4 left-4 text-white text-2xl font-bold">阳朔啤酒鸭</h3>
+            </div>
+            <div class="p-6">
+              <p class="text-gray-700 mb-4">
+                阳朔啤酒鸭以本地谷物饲养的鸭肉为材，肉质细嫩鲜香，用高压锅伴以啤酒炖制，成品软烂入味，有一股啤酒的特有清香味。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  <!-- 页脚 -->
+  <footer class="bg-primary text-white py-12 px-6 md:px-12">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div>
+          <h4 class="text-xl font-bold mb-4">多彩桂林</h4>
+          <p class="text-gray-300 mb-6">
+            探索桂林山水之美，体验多彩人文风情。
+          </p>
+          <div class="flex space-x-4">
+            <a href="#" class="text-gray-300 hover:text-white transition-colors">
+              <i class="fa fa-weixin text-xl"></i>
+            </a>
+            <a href="#" class="text-gray-300 hover:text-white transition-colors">
+              <i class="fa fa-weibo text-xl"></i>
+            </a>
+            <a href="#" class="text-gray-300 hover:text-white transition-colors">
+              <i class="fa fa-instagram text-xl"></i>
+            </a>
+            <a href="#" class="text-gray-300 hover:text-white transition-colors">
+              <i class="fa fa-youtube-play text-xl"></i>
+            </a>
+          </div>
+        </div>
+        
+        <div>
+          <h4 class="text-lg font-bold mb-4">快速链接</h4>
+          <ul class="space-y-2">
+            <li><a href="#home" class="text-gray-300 hover:text-white transition-colors">首页</a></li>
+            <li><a href="#attractions" class="text-gray-300 hover:text-white transition-colors">景点介绍</a></li>
+            <li><a href="#history" class="text-gray-300 hover:text-white transition-colors">人文历史</a></li>
+            <li><a href="#gallery" class="text-gray-300 hover:text-white transition-colors">风景画廊</a></li>
+            <li><a href="#food" class="text-gray-300 hover:text-white transition-colors">食在桂林</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="text-lg font-bold mb-4">景点</h4>
+          <ul class="space-y-2">
+            <li><a href="#" class="text-gray-300 hover:text-white transition-colors">象鼻山</a></li>
+            <li><a href="#" class="text-gray-300 hover:text-white transition-colors">漓江</a></li>
+            <li><a href="#" class="text-gray-300 hover:text-white transition-colors">龙脊梯田</a></li>
+            <li><a href="#" class="text-gray-300 hover:text-white transition-colors">七星岩</a></li>
+            <li><a href="#" class="text-gray-300 hover:text-white transition-colors">阳朔西街</a></li>
+          </ul>
+        </div>
+        
+       <div>
+          <h4 class="text-lg font-bold mb-4">美食</h4>
+          <ul class="space-y-2">
+            <li><a href="#" class="text-gray-300 hover:text-white transition-colors">桂林米粉</a></li>
+            <li><a href="#" class="text-gray-300 hover:text-white transition-colors">恭城油茶</a></li>
+            <li><a href="#" class="text-gray-300 hover:text-white transition-colors">秧塘牛八宝</a></li>
+            <li><a href="#" class="text-gray-300 hover:text-white transition-colors">荔浦芋扣肉</a></li>
+            <li><a href="#" class="text-gray-300 hover:text-white transition-colors">阳朔啤酒鸭</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="border-t border-gray-700 mt-10 pt-6 text-center text-gray-400">
+        <p>&copy; 3023234247 电信1班 罗鑫.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    // 导航栏滚动效果
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('py-2');
+        navbar.classList.remove('py-4');
+        navbar.classList.add('shadow-md');
+      } else {
+        navbar.classList.add('py-4');
+        navbar.classList.remove('py-2');
+        navbar.classList.remove('shadow-md');
+      }
+    });
+    
+    // 移动端菜单
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    
+    menuToggle.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+      if (menuToggle.innerHTML.includes('fa-bars')) {
+        menuToggle.innerHTML = '<i class="fa fa-times"></i>';
+      } else {
+        menuToggle.innerHTML = '<i class="fa fa-bars"></i>';
+      }
+    });
+    
+    // 平滑滚动
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        
+        // 关闭移动端菜单
+        if (!mobileMenu.classList.contains('hidden')) {
+          mobileMenu.classList.add('hidden');
+          menuToggle.innerHTML = '<i class="fa fa-bars"></i>';
+        }
+        
+        const targetId = this.getAttribute('href');
+        const targetElement = document.querySelector(targetId);
+        
+        if (targetElement) {
+          window.scrollTo({
+            top: targetElement.offsetTop - 80,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+    
+    // 轮播图
+    const carouselSlides = document.getElementById('carousel-slides');
+    const slides = document.querySelectorAll('.carousel-slide');
+    const prevBtn = document.getElementById('prev-slide');
+    const nextBtn = document.getElementById('next-slide');
+    const indicators = document.querySelectorAll('.carousel-indicator');
+    
+    let currentIndex = 0;
+    const slideCount = slides.length;
+    
+    function updateCarousel() {
+      carouselSlides.style.transform = `translateX(-${currentIndex * 100}%)`;
+      
+      // 更新指示器状态
+      indicators.forEach((indicator, index) => {
+        if (index === currentIndex) {
+          indicator.classList.add('bg-white');
+          indicator.classList.remove('bg-white/50');
+        } else {
+          indicator.classList.remove('bg-white');
+          indicator.classList.add('bg-white/50');
+        }
+      });
+    }
+    
+    function nextSlide() {
+      currentIndex = (currentIndex + 1) % slideCount;
+      updateCarousel();
+    }
+    
+    function prevSlide() {
+      currentIndex = (currentIndex - 1 + slideCount) % slideCount;
+      updateCarousel();
+    }
+    
+    // 设置自动轮播
+    let autoplayInterval = setInterval(nextSlide, 5000);
+    
+    // 按钮事件
+    nextBtn.addEventListener('click', () => {
+      clearInterval(autoplayInterval);
+      nextSlide();
+      autoplayInterval = setInterval(nextSlide, 5000);
+    });
+    
+    prevBtn.addEventListener('click', () => {
+      clearInterval(autoplayInterval);
+      prevSlide();
+      autoplayInterval = setInterval(nextSlide, 5000);
+    });
+    
+    // 指示器事件
+    indicators.forEach((indicator, index) => {
+      indicator.addEventListener('click', () => {
+        clearInterval(autoplayInterval);
+        currentIndex = index;
+        updateCarousel();
+        autoplayInterval = setInterval(nextSlide, 5000);
+      });
+    });
+    
+    // 景点详情模态框
+    const attractionModal = document.getElementById('attraction-modal');
+    const closeModal = document.getElementById('close-modal');
+    const attractionContent = document.getElementById('attraction-content');
+    
+    function showAttractionDetails(attraction) {
+      let content = '';
+      
+      if (attraction === 'elephant-hill') {
+        content = `
+          <div class="text-center mb-6">
+            <h3 class="text-3xl font-bold text-primary mb-2">象鼻山</h3>
+            <p class="text-gray-600">桂林山水的象征和城徽</p>
+          </div>
+          <div class="relative h-64 md:h-80 overflow-hidden rounded-lg mb-6">
+            <img src="..//网页作业/image/轮播4.jpg" alt="桂林象鼻山全景" class="w-full h-full object-cover">
+          </div>
+          <div class="prose max-w-none">
+            <p class="text-gray-700 mb-4">
+              象鼻山（Elephant Trunk Hill）位于桂林市漓江与桃花江交汇处，因其山形酷似一头伸着鼻子汲饮漓江的巨象而得名。
+              它海拔200米，高出水面55米，长108米，宽100米，是桂林山水的象征和城徽。
+            </p>
+            <p class="text-gray-700 mb-4">
+              象鼻山主要景点包括象眼岩、水月洞、普贤塔等。象眼岩位于象鼻山山腰南北两侧，互相贯通，高约2米，宽5-10米，
+              长52.8米，呈扁长形，象眼岩南北两洞，是一对眺望风景的绝妙窗口。
+            </p>
+            <p class="text-gray-700 mb-4">
+              水月洞在象鼻山的象鼻和象腿之间，江水穿洞而过，如明月浮水。唐宋以来，它是文人墨客寻访胜地，至今山洞内外有许多
+              历代石刻，其中以宋代诗人张孝祥的《朝阳亭记》、范成大的《复水月洞铭》和陆游的《诗礼》最为著名。
+            </p>
+            <p class="text-gray-700 mb-6">
+              山顶上的普贤塔建于明代，高13.6米，为喇嘛式实心砖塔，因塔身嵌有普贤菩萨像而得名。站在山顶，可以俯瞰漓江和桂林城的美景。
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+              <div class="bg-gray-50 p-4 rounded-lg">
+                <h4 class="font-bold text-primary mb-2">开放时间</h4>
+                <p class="text-gray-700">旺季（4月-10月）: 06:30-19:00</p>
+                <p class="text-gray-700">淡季（11月-3月）: 07:00-18:30</p>
+              </div>
+              <div class="bg-gray-50 p-4 rounded-lg">
+                <h4 class="font-bold text-primary mb-2">门票价格</h4>
+                <p class="text-gray-700">成人票: ¥75/人</p>
+                <p class="text-gray-700">学生票: ¥37.5/人（凭学生证）</p>
+              </div>
+            </div>
+            <div class="flex justify-between items-center">
+              <div class="flex items-center">
+                <i class="fa fa-map-marker text-primary mr-2"></i>
+                <span class="text-gray-600">广西壮族自治区桂林市象山区滨江路1号</span>
+              </div>
+              <a href="https://maps.baidu.com/search/象鼻山" target="_blank" class="text-primary hover:text-primary/80 font-medium transition-colors">
+                查看地图 <i class="fa fa-map-o ml-1"></i>
+              </a>
+            </div>
+          </div>
+        `;
+      } else if (attraction === 'lijiang-river') {
+        content = `
+          <div class="text-center mb-6">
+            <h3 class="text-3xl font-bold text-primary mb-2">漓江</h3>
+            <p class="text-gray-600">桂林山水的精华所在</p>
+          </div>
+          <div class="relative h-64 md:h-80 overflow-hidden rounded-lg mb-6">
+            <img src="..//网页作业/image/轮播1.jpg " alt="桂林漓江风光" class="w-full h-full object-cover">
+          </div>
+          <div class="prose max-w-none">
+            <p class="text-gray-700 mb-4">
+              漓江（Lijiang River）是珠江流域西江支流桂江的上游河段，发源于广西壮族自治区兴安县猫儿山。
+              从桂林到阳朔约83公里的水程，是漓江山水的精华所在，被誉为"百里画廊"。
+            </p>
+            <p class="text-gray-700 mb-4">
+              漓江两岸的山峰奇特险峻，形态万千，江水清澈如镜，青峰倒影，构成了"山青、水秀、洞奇、石美"的独特景观。
+              唐代诗人韩愈曾以"江作青罗带，山如碧玉簪"的诗句来赞美漓江的景色。
+            </p>
+            <p class="text-gray-700 mb-4">
+              漓江游览的主要景点包括象鼻山、叠彩山、伏波山、七星岩、冠岩、杨堤、九马画山、黄布倒影、兴坪古镇等。
+              其中，九马画山是漓江最著名的景点之一，在山崖峭壁上可以看到形状如同九匹马的纹理，惟妙惟肖。
+            </p>
+            <p class="text-gray-700 mb-6">
+              游览漓江的最佳方式是乘坐游船从桂林到阳朔，全程约4-5小时。此外，也可以选择竹筏漂流，更加亲近自然。
+              漓江的美景四季各异，但最佳游览季节是春季和秋季，此时天气宜人，山水更加秀丽。
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+              <div class="bg-gray-50 p-4 rounded-lg">
+                <h4 class="font-bold text-primary mb-2">游船类型</h4>
+                <p class="text-gray-700">豪华空调船: ¥210-360/人</p>
+                <p class="text-gray-700">普通游船: ¥190-270/人</p>
+                <p class="text-gray-700">竹筏漂流: ¥120-180/人</p>
+              </div>
+              <div class="bg-gray-50 p-4 rounded-lg">
+                <h4 class="font-bold text-primary mb-2">游览路线</h4>
+                <p class="text-gray-700">桂林-阳朔全程: 约83公里，4-5小时</p>
+                <p class="text-gray-700">杨堤-兴坪精华段: 约18公里，2小时</p>
+              </div>
+            </div>
+            <div class="flex justify-between items-center">
+              <div class="flex items-center">
+                <i class="fa fa-map-marker text-primary mr-2"></i>
+                <span class="text-gray-600">广西壮族自治区桂林市至阳朔县</span>
+              </div>
+              <a href="https://maps.baidu.com/search/漓江" target="_blank" class="text-primary hover:text-primary/80 font-medium transition-colors">
+                查看地图 <i class="fa fa-map-o ml-1"></i>
+              </a>
+            </div>
+          </div>
+        `;
+      }
+      
+      attractionContent.innerHTML = content;
+      attractionModal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden'; // 防止背景滚动
+    }
+    
+    closeModal.addEventListener('click', () => {
+      attractionModal.classList.add('hidden');
+      document.body.style.overflow = ''; // 恢复背景滚动
+    });
+    
+    // 点击模态框外部关闭
+    attractionModal.addEventListener('click', (e) => {
+      if (e.target === attractionModal) {
+        attractionModal.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+    });
+    
+    // 画廊图片点击效果
+    const galleryItems = document.querySelectorAll('.gallery-item');
+    galleryItems.forEach(item => {
+      item.addEventListener('click', () => {
+        const imgSrc = item.querySelector('img').src;
+        const imgAlt = item.querySelector('img').alt;
+        
+        attractionContent.innerHTML = `
+          <div class="text-center mb-6">
+            <h3 class="text-2xl font-bold text-primary mb-2">${imgAlt}</h3>
+          </div>
+          <div class="relative h-80 md:h-96 overflow-hidden rounded-lg mb-6">
+            <img src="${imgSrc}" alt="${imgAlt}" class="w-full h-full object-cover">
+          </div>
+        `;
+        
+        attractionModal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+  </script>
+</body>
+</html>
+    
